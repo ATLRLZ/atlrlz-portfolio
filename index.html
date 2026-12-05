@@ -742,6 +742,36 @@ footer {
 
   <div class="work-grid">
 
+    <!-- 10 PANA PESCA + 11 TRUE BEAUTY LASHES — latest client work -->
+    <div class="work-row work-row-half">
+      <div class="project-card" onclick="openProject('10')">
+        <div class="project-card-inner">
+          <video class="project-card-media" muted loop playsinline preload="none" poster="Para mi portfolio/MOTION/pana-pesca-poster.jpg" data-preview-start="6.0" data-preview-end="14.8">
+            <source src="Para mi portfolio/MOTION/pana-pesca-web.mp4">
+          </video>
+          <div class="project-card-overlay">
+            <span class="project-card-label">Client Film</span>
+            <h3 class="project-card-title">Pana Pesca</h3>
+            <span class="project-card-category">F&amp;B / Product Film · 2026</span>
+          </div>
+          <span class="project-card-arrow">↗</span>
+        </div>
+      </div>
+      <div class="project-card" onclick="openProject('11')">
+        <div class="project-card-inner">
+          <video class="project-card-media" muted loop playsinline preload="none" poster="Para mi portfolio/MOTION/true-beauty-lashes-poster.jpg" data-preview-start="4.0" data-preview-end="12.0">
+            <source src="Para mi portfolio/MOTION/true-beauty-lashes-web.mp4">
+          </video>
+          <div class="project-card-overlay">
+            <span class="project-card-label">Client Film</span>
+            <h3 class="project-card-title">True Beauty Lashes</h3>
+            <span class="project-card-category">Beauty / Product Film · 2026</span>
+          </div>
+          <span class="project-card-arrow">↗</span>
+        </div>
+      </div>
+    </div>
+
     <!-- 01 LOEWE FW26 — full width -->
     <div class="work-row work-row-full">
       <div class="project-card" onclick="openProject('01')">
@@ -891,6 +921,42 @@ footer {
 </section>
 
 <!-- ======= PROJECT MODALS ======= -->
+
+<!-- 10 PANA PESCA -->
+<div class="project-modal" id="modal-10">
+  <button class="modal-close" onclick="closeProject('10')">← Close</button>
+  <div class="modal-inner">
+    <span class="modal-label">Pana Pesca — Client Film | F&amp;B / Product Film · 2026</span>
+    <h2 class="modal-headline">From the Gulf<br>to the table.</h2>
+    <p class="modal-description">Product film for Pana Pesca’s grilled oyster kit. The story follows the product from the water to the people: the catch at sunrise on the Gulf, oysters straight onto the grill, and a family gathered around the table. No shucking — just the grill. Directed in vertical format for social.</p>
+    <div class="modal-disciplines">
+      <span>Art Direction</span><span>Film Direction</span><span>F&amp;B</span><span>Client Film</span>
+    </div>
+    <div class="modal-video">
+      <video controls playsinline preload="none" poster="Para mi portfolio/MOTION/pana-pesca-poster.jpg">
+        <source src="Para mi portfolio/MOTION/pana-pesca-web.mp4">
+      </video>
+    </div>
+  </div>
+</div>
+
+<!-- 11 TRUE BEAUTY LASHES -->
+<div class="project-modal" id="modal-11">
+  <button class="modal-close" onclick="closeProject('11')">← Close</button>
+  <div class="modal-inner">
+    <span class="modal-label">True Beauty Lashes — Client Film | Beauty / Product Film · 2026</span>
+    <h2 class="modal-headline">The detail<br>is the product.</h2>
+    <p class="modal-description">Product film for True Beauty Lashes. A backstage ritual in front of the mirror lights — the box, the adhesive, the application — shot close enough to feel every lash. Clean, dark, and focused on the product from first frame to last. Directed in vertical format for social.</p>
+    <div class="modal-disciplines">
+      <span>Art Direction</span><span>Film Direction</span><span>Beauty</span><span>Client Film</span>
+    </div>
+    <div class="modal-video">
+      <video controls playsinline preload="none" poster="Para mi portfolio/MOTION/true-beauty-lashes-poster.jpg">
+        <source src="Para mi portfolio/MOTION/true-beauty-lashes-web.mp4">
+      </video>
+    </div>
+  </div>
+</div>
 
 <!-- 01 LOEWE FW26 -->
 <div class="project-modal" id="modal-01">
@@ -1456,7 +1522,9 @@ const PROJECT_SLUGS = {
   '06': 'rojiito',
   '07': 'allez-les-bleus',
   '08': 'krive',
-  '09': 'planeta-skin'
+  '09': 'planeta-skin',
+  '10': 'pana-pesca',
+  '11': 'true-beauty-lashes'
 };
 const PROJECT_SLUGS_REVERSE = Object.fromEntries(Object.entries(PROJECT_SLUGS).map(([k,v]) => [v, k]));
 
@@ -1469,7 +1537,9 @@ const PROJECT_OG = {
   '06': { title: 'ROJIITO — ATLRLZ', image: 'https://atlrz.com/Para%20mi%20portfolio/ROJIITO/ROJIITO%201.jpg' },
   '07': { title: 'Allez Les Bleus — ATLRLZ', image: '' },
   '08': { title: 'KRIVE — ATLRLZ', image: '' },
-  '09': { title: 'Planeta Skin — ATLRLZ', image: '' }
+  '09': { title: 'Planeta Skin — ATLRLZ', image: '' },
+  '10': { title: 'Pana Pesca — ATLRLZ', image: 'https://atlrz.com/Para%20mi%20portfolio/MOTION/pana-pesca-poster.jpg' },
+  '11': { title: 'True Beauty Lashes — ATLRLZ', image: 'https://atlrz.com/Para%20mi%20portfolio/MOTION/true-beauty-lashes-poster.jpg' }
 };
 
 function openFromHash() {
