@@ -774,6 +774,36 @@ footer {
       </div>
     </div>
 
+    <!-- 12 Land Rover Defender + 13 Oakley -->
+    <div class="work-row work-row-half">
+      <div class="project-card" onclick="openProject('12')">
+        <div class="project-card-inner">
+          <video class="project-card-media" muted loop playsinline preload="none" poster="Para mi portfolio/MOTION/land-rover-defender-poster.jpg" data-preview-start="16.0" data-preview-end="22.0">
+            <source src="Para mi portfolio/MOTION/land-rover-defender-web.mp4">
+          </video>
+          <div class="project-card-overlay">
+            <span class="project-card-label">Spec Film</span>
+            <h3 class="project-card-title">Land Rover Defender</h3>
+            <span class="project-card-category">Automotive Film · 2026</span>
+          </div>
+          <span class="project-card-arrow">↗</span>
+        </div>
+      </div>
+      <div class="project-card" onclick="openProject('13')">
+        <div class="project-card-inner">
+          <video class="project-card-media" muted loop playsinline preload="none" poster="Para mi portfolio/MOTION/oakley-poster.jpg" data-preview-start="13.0" data-preview-end="21.0">
+            <source src="Para mi portfolio/MOTION/oakley-web.mp4">
+          </video>
+          <div class="project-card-overlay">
+            <span class="project-card-label">Spec Film</span>
+            <h3 class="project-card-title">Oakley</h3>
+            <span class="project-card-category">Sport / Product Film · 2026</span>
+          </div>
+          <span class="project-card-arrow">↗</span>
+        </div>
+      </div>
+    </div>
+
     <!-- 02 Bottega + 03 iPhone 18 Pro -->
     <div class="work-row work-row-60-40">
       <div class="project-card" onclick="openProject('02')">
@@ -921,6 +951,42 @@ footer {
     <div class="modal-video">
       <video controls playsinline preload="none" poster="Para mi portfolio/MOTION/true-beauty-lashes-poster.jpg">
         <source src="Para mi portfolio/MOTION/true-beauty-lashes-web.mp4">
+      </video>
+    </div>
+  </div>
+</div>
+
+<!-- 12 LAND ROVER DEFENDER -->
+<div class="project-modal" id="modal-12">
+  <button class="modal-close" onclick="closeProject('12')">← Close</button>
+  <div class="modal-inner">
+    <span class="modal-label">Land Rover Defender — Spec Film | Automotive Film · 2026</span>
+    <h2 class="modal-headline">How far<br>would you go?</h2>
+    <p class="modal-description">Spec film for the Land Rover Defender. A single journey across three terrains — wet asphalt at dusk, forest mud, and open desert — with the vehicle earning every one of them. Built around one question: how far would you go if the world was yours? Directed in vertical format for social.</p>
+    <div class="modal-disciplines">
+      <span>Art Direction</span><span>Film Direction</span><span>Automotive</span><span>Spec Film</span>
+    </div>
+    <div class="modal-video">
+      <video controls playsinline preload="none" poster="Para mi portfolio/MOTION/land-rover-defender-poster.jpg">
+        <source src="Para mi portfolio/MOTION/land-rover-defender-web.mp4">
+      </video>
+    </div>
+  </div>
+</div>
+
+<!-- 13 OAKLEY -->
+<div class="project-modal" id="modal-13">
+  <button class="modal-close" onclick="closeProject('13')">← Close</button>
+  <div class="modal-inner">
+    <span class="modal-label">Oakley — Spec Film | Sport / Product Film · 2026</span>
+    <h2 class="modal-headline">Built<br>to outpace.</h2>
+    <p class="modal-description">Spec film for Oakley swim goggles. A swimmer alone on the block, the clock, the dive — and the goggles as the piece of equipment the whole race depends on. Cold blue light, close detail, and pace in every cut. Directed in vertical format for social.</p>
+    <div class="modal-disciplines">
+      <span>Art Direction</span><span>Film Direction</span><span>Sport</span><span>Spec Film</span>
+    </div>
+    <div class="modal-video">
+      <video controls playsinline preload="none" poster="Para mi portfolio/MOTION/oakley-poster.jpg">
+        <source src="Para mi portfolio/MOTION/oakley-web.mp4">
       </video>
     </div>
   </div>
@@ -1450,7 +1516,9 @@ const PROJECT_SLUGS = {
   '07': 'allez-les-bleus',
   '08': 'krive',
   '10': 'pana-pesca',
-  '11': 'true-beauty-lashes'
+  '11': 'true-beauty-lashes',
+  '12': 'land-rover-defender',
+  '13': 'oakley'
 };
 const PROJECT_SLUGS_REVERSE = Object.fromEntries(Object.entries(PROJECT_SLUGS).map(([k,v]) => [v, k]));
 
@@ -1463,7 +1531,9 @@ const PROJECT_OG = {
   '07': { title: 'Allez Les Bleus — ATLRLZ', image: '' },
   '08': { title: 'KRIVE — ATLRLZ', image: '' },
   '10': { title: 'Pana Pesca — ATLRLZ', image: 'https://atlrz.com/Para%20mi%20portfolio/MOTION/pana-pesca-poster.jpg' },
-  '11': { title: 'True Beauty Lashes — ATLRLZ', image: 'https://atlrz.com/Para%20mi%20portfolio/MOTION/true-beauty-lashes-poster.jpg' }
+  '11': { title: 'True Beauty Lashes — ATLRLZ', image: 'https://atlrz.com/Para%20mi%20portfolio/MOTION/true-beauty-lashes-poster.jpg' },
+  '12': { title: 'Land Rover Defender — ATLRLZ', image: 'https://atlrz.com/Para%20mi%20portfolio/MOTION/land-rover-defender-poster.jpg' },
+  '13': { title: 'Oakley — ATLRLZ', image: 'https://atlrz.com/Para%20mi%20portfolio/MOTION/oakley-poster.jpg' }
 };
 
 function openFromHash() {
