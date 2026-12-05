@@ -331,7 +331,8 @@ button { border: none; background: none; cursor: pointer; font-family: var(--fon
   border: 1px solid var(--border); padding: 8px 14px; opacity: 0.6;
 }
 .modal-video { width: 100%; margin-bottom: 4px; }
-.modal-video video { width: 100%; display: block; }
+.modal-video { background: #000; }
+.modal-video video { width: 100%; max-height: 85vh; display: block; margin: 0 auto; object-fit: contain; background: #000; }
 .modal-gallery { display: grid; gap: 4px; }
 .modal-gallery-2col { grid-template-columns: 1fr 1fr; }
 .modal-gallery-3col { grid-template-columns: 1fr 1fr 1fr; }
@@ -902,7 +903,7 @@ footer {
       <span>Art Direction</span><span>Film Direction</span><span>Luxury Fashion</span><span>Spec Film</span>
     </div>
     <div class="modal-video">
-      <video autoplay muted loop playsinline>
+      <video controls playsinline preload="none">
         <source src="Para mi portfolio/MOTION/LOEWEFW26.mp4">
       </video>
     </div>
@@ -924,7 +925,7 @@ footer {
       <span>Art Direction</span><span>Film Direction</span><span>Luxury Fashion</span><span>Spec Film</span>
     </div>
     <div class="modal-video">
-      <video autoplay muted loop playsinline>
+      <video controls playsinline preload="none">
         <source src="Para mi portfolio/MOTION/BOTTEGA 2.mp4">
       </video>
     </div>
@@ -942,7 +943,7 @@ footer {
       <span>Product Direction</span><span>Film Direction</span><span>Tech Campaign</span><span>Spec Film</span>
     </div>
     <div class="modal-video">
-      <video autoplay muted loop playsinline>
+      <video controls playsinline preload="none">
         <source src="Para mi portfolio/MOTION/iPhone18proFINAL.mp4">
       </video>
     </div>
@@ -960,7 +961,7 @@ footer {
       <span>Campaign Direction</span><span>Art Direction</span><span>F&B</span><span>Spec Campaign</span>
     </div>
     <div class="modal-video">
-      <video autoplay muted loop playsinline>
+      <video controls playsinline preload="none">
         <source src="Para mi portfolio/MOTION/coca cola1.mp4">
       </video>
     </div>
@@ -1022,7 +1023,7 @@ footer {
       <span>Campaign Direction</span><span>Art Direction</span><span>Sport</span><span>Spec Campaign</span>
     </div>
     <div class="modal-video">
-      <video autoplay muted loop playsinline>
+      <video controls playsinline preload="none">
         <source src="Para mi portfolio/MOTION/allez-les-bleus.mp4">
       </video>
     </div>
@@ -1045,7 +1046,7 @@ footer {
       <span>Motion Direction</span><span>Brand Identity</span><span>F&B</span><span>Visual Strategy</span>
     </div>
     <div class="modal-video">
-      <video autoplay muted loop playsinline>
+      <video controls playsinline preload="none">
         <source src="Para mi portfolio/KRIVE Y RESTAURANTES/krive.mp4">
       </video>
     </div>
@@ -1067,7 +1068,7 @@ footer {
       <span>Brand Identity</span><span>Motion Direction</span><span>Beauty</span><span>Visual Strategy</span>
     </div>
     <div class="modal-video">
-      <video autoplay muted loop playsinline>
+      <video controls playsinline preload="none">
         <source src="Para mi portfolio/PERFUMES Y SKINCARE/Planeta Skin Draft.mp4">
       </video>
     </div>
@@ -1507,6 +1508,12 @@ function openProject(id) {
     if (ogTitle) ogTitle.setAttribute('content', og.title);
     if (og.image && ogImage) ogImage.setAttribute('content', og.image);
   }
+  const modalVideo = modal.querySelector('.modal-video video');
+  if (modalVideo) {
+    modalVideo.muted = false;
+    modalVideo.currentTime = 0;
+    modalVideo.play().catch(() => {}); // si el navegador bloquea el audio, queda en pausa con controles
+  }
   gsap.fromTo(modal, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' });
   track('project_open', { project_id: id, project_slug: slug });
 }
@@ -1514,6 +1521,7 @@ function openProject(id) {
 function _closeModalUI(id) {
   const modal = document.getElementById('modal-' + id);
   if (!modal || !modal.classList.contains('open')) return;
+  modal.querySelectorAll('video').forEach(v => v.pause());
   gsap.to(modal, {
     opacity: 0, duration: 0.22, ease: 'power2.in',
     onComplete: () => {
