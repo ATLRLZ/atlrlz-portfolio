@@ -1425,9 +1425,11 @@ reveal('.contact-body');
 reveal('.contact-links');
 reveal('.contact-form');
 
-gsap.from('.chip', {
-  y: 24, opacity: 0, duration: 0.55, stagger: 0.06, ease: 'power3.out',
-  scrollTrigger: { trigger: '.disciplines-chips', start: 'top 88%', toggleActions: 'play none none none' }
+// Animate the groups, not the chips: .chip has a CSS opacity transition (hover) that
+// corrupts GSAP's recorded end value on ScrollTrigger refresh and leaves chips invisible.
+gsap.from('.disciplines-group', {
+  y: 24, opacity: 0, duration: 0.6, stagger: 0.12, ease: 'power3.out',
+  scrollTrigger: { trigger: '.disciplines-chips', start: 'top 88%', toggleActions: 'play none play none' }
 });
 
 gsap.from('.service-item', {
