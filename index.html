@@ -746,7 +746,7 @@ footer {
     <div class="work-row work-row-full">
       <div class="project-card" onclick="openProject('01')">
         <div class="project-card-inner">
-          <video class="project-card-media" muted loop playsinline preload="none">
+          <video class="project-card-media" muted loop playsinline preload="none" data-preview-start="8.0" data-preview-end="12.5">
             <source src="Para mi portfolio/MOTION/LOEWEFW26.mp4">
           </video>
           <div class="project-card-overlay">
@@ -763,7 +763,7 @@ footer {
     <div class="work-row work-row-60-40">
       <div class="project-card" onclick="openProject('02')">
         <div class="project-card-inner">
-          <video class="project-card-media" muted loop playsinline preload="none">
+          <video class="project-card-media" muted loop playsinline preload="none" data-preview-start="16.0" data-preview-end="24.0">
             <source src="Para mi portfolio/MOTION/BOTTEGA 2.mp4">
           </video>
           <div class="project-card-overlay">
@@ -776,7 +776,7 @@ footer {
       </div>
       <div class="project-card" onclick="openProject('03')">
         <div class="project-card-inner">
-          <video class="project-card-media" muted loop playsinline preload="none">
+          <video class="project-card-media" muted loop playsinline preload="none" data-preview-start="12.5" data-preview-end="19.0">
             <source src="Para mi portfolio/MOTION/iPhone18proFINAL.mp4">
           </video>
           <div class="project-card-overlay">
@@ -793,7 +793,7 @@ footer {
     <div class="work-row work-row-full">
       <div class="project-card" onclick="openProject('04')">
         <div class="project-card-inner">
-          <video class="project-card-media" muted loop playsinline preload="none">
+          <video class="project-card-media" muted loop playsinline preload="none" data-preview-start="19.0" data-preview-end="29.0">
             <source src="Para mi portfolio/MOTION/coca cola1.mp4">
           </video>
           <div class="project-card-overlay">
@@ -840,7 +840,7 @@ footer {
     <div class="work-row work-row-40-60">
       <div class="project-card" onclick="openProject('07')">
         <div class="project-card-inner">
-          <video class="project-card-media" muted loop playsinline preload="none">
+          <video class="project-card-media" muted loop playsinline preload="none" data-preview-start="36.0" data-preview-end="45.0">
             <source src="Para mi portfolio/MOTION/allez-les-bleus.mp4">
           </video>
           <div class="project-card-overlay">
@@ -853,7 +853,7 @@ footer {
       </div>
       <div class="project-card" onclick="openProject('08')">
         <div class="project-card-inner">
-          <video class="project-card-media" muted loop playsinline preload="none">
+          <video class="project-card-media" muted loop playsinline preload="none" data-preview-start="9.0" data-preview-end="14.8">
             <source src="Para mi portfolio/KRIVE Y RESTAURANTES/krive.mp4">
           </video>
           <div class="project-card-overlay">
@@ -869,7 +869,7 @@ footer {
     <div class="work-row work-row-full">
       <div class="project-card" onclick="openProject('09')">
         <div class="project-card-inner">
-          <video class="project-card-media" muted loop playsinline preload="none">
+          <video class="project-card-media" muted loop playsinline preload="none" data-preview-start="14.0" data-preview-end="21.0">
             <source src="Para mi portfolio/PERFUMES Y SKINCARE/Planeta Skin Draft.mp4">
           </video>
           <div class="project-card-overlay">
@@ -1413,7 +1413,21 @@ const cardVideoObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 
 document.querySelectorAll('.project-card-media').forEach(el => {
-  if (el.tagName === 'VIDEO') cardVideoObserver.observe(el);
+  if (el.tagName !== 'VIDEO') return;
+  // Momento destacado: la tarjeta repite solo el tramo data-preview-start → data-preview-end (segundos)
+  const start = parseFloat(el.dataset.previewStart);
+  const end = parseFloat(el.dataset.previewEnd);
+  if (!isNaN(start)) {
+    const toStart = () => { if (el.duration && start < el.duration) el.currentTime = start; };
+    el.addEventListener('loadedmetadata', toStart);
+    if (el.readyState >= 1) toStart();
+    el.addEventListener('timeupdate', () => {
+      const t = el.currentTime;
+      if (t < start - 0.3 || (!isNaN(end) && t >= end)) toStart();
+    });
+    el.addEventListener('ended', () => { toStart(); el.play().catch(() => {}); });
+  }
+  cardVideoObserver.observe(el);
 });
 
 // Reel section video — lazy load on scroll
